@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   ArrowLeft,
   Binary,
@@ -226,13 +227,20 @@ export function Roadmap() {
                   قابل اضافه‌کردن به رزومه و گیت‌هاب
                 </div>
               </div>
-              <a
-                href="#start"
-                className="mt-6 inline-flex items-center justify-between rounded-xl border-2 border-[#36445f] bg-[#141e31] px-4 py-3 text-[12px] font-black transition-colors hover:bg-[#ffd84d] hover:text-[#101626]"
-              >
-                شروع از این مسیر
-                <ChevronLeft className="size-5" />
-              </a>
+              {selectedIndex === 0 ? (
+                <Link
+                  href="/learn/phase-1"
+                  className="mt-6 inline-flex items-center justify-between rounded-xl border-2 border-[#36445f] bg-[#49c78e] px-4 py-3 text-[12px] font-black text-[#102a20] transition-colors hover:bg-[#68dda9]"
+                >
+                  ورود به فصل اول
+                  <ChevronLeft className="size-5" />
+                </Link>
+              ) : (
+                <div className="mt-6 inline-flex items-center justify-between rounded-xl border-2 border-dashed border-[#36445f] bg-[#101827] px-4 py-3 text-[12px] font-black text-[#71809b]">
+                  به‌زودی در کدک
+                  <ChevronLeft className="size-5" />
+                </div>
+              )}
             </div>
           </div>
         </div>

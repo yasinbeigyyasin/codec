@@ -162,3 +162,31 @@ button {
     width: min(100% - 1.25rem, 1180px);
   }
 }
+.code-space-editor .cm-editor {
+  direction: ltr;
+  background: #0d1424;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  text-align: left;
+}
+
+.code-space-editor .cm-editor.cm-focused {
+  outline: none;
+}
+
+.code-space-editor .cm-scroller {
+  font-family: inherit;
+  line-height: 1.75;
+}
+
+.code-space-editor .cm-gutters {
+  border-right: 1px solid #26334a;
+  background: #101827;
+}
+
+.code-space-editor .cm-activeLineGutter {
+  background: #182338;
+}
+
+.code-space-editor .cm-cursor {
+  border-left-color: #8cddf5;
+}

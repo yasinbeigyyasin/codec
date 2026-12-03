@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  env: {
+    NEXT_PUBLIC_BASE_PATH: isProduction ? `/${repositoryName}` : "",
+  },
 
   // Project Pages are served from https://<username>.github.io/<repository>/.
   // Keep local development at the root for a simpler developer experience.

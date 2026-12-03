@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowLeft, Check, Flame, Play, Sparkles, Trophy } from "lucide-react";
 
 const highlights = ["بدون پیش‌نیاز", "پروژه‌محور", "مخصوص آوسبیلدونگ IT"];
@@ -172,14 +173,14 @@ export function Hero() {
           </p>
 
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
-            <a
-              href="#start"
+            <Link
+              href="/learn/phase-1"
               className="btn-press inline-flex h-[54px] items-center justify-center gap-2 rounded-[15px] border-2 border-[#36445f] bg-[#7557f6] px-6 text-[15px] font-black text-white shadow-[5px_5px_0_#02050c] hover:bg-[#6849eb]"
             >
               <Sparkles className="size-5" />
-              شروع ماجراجویی
+              شروع فصل اول
               <ArrowLeft className="size-5" />
-            </a>
+            </Link>
             <a
               href="#roadmap"
               className="btn-press inline-flex h-[54px] items-center justify-center gap-2 rounded-[15px] border-2 border-[#36445f] bg-[#141e31] px-6 text-[15px] font-black shadow-[5px_5px_0_#02050c]"
