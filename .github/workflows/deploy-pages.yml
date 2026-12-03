@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - arena/10a334c1-codec
   workflow_dispatch:
 
 permissions:
