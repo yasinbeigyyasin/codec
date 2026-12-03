@@ -13,15 +13,8 @@ async function ensurePyodide() {
     const basePath = self.location.pathname.replace(/\/pyodide-worker\.js$/, "");
     const indexURL = `${basePath}/pyodide/`;
 
-    loadingPromise = new Promise((resolve, reject) => {
-      try {
-        importScripts(`${indexURL}pyodide.js`);
-        resolve();
-      } catch (error) {
-        reject(error);
-      }
-    })
-      .then(() => self.loadPyodide({ indexURL }))
+    loadingPromise = import(`${indexURL}pyodide.mjs`)
+      .then(({ loadPyodide }) => loadPyodide({ indexURL }))
       .then((instance) => {
         pyodide = instance;
         postStatus("ready");
