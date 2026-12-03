@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import {
+  AlertTriangle,
   ArrowLeft,
   BookOpen,
   Check,
@@ -10,6 +11,8 @@ import {
   ChevronLeft,
   Clock3,
   Code2,
+  Eye,
+  EyeOff,
   Gamepad2,
   GitBranch,
   Layers3,
@@ -17,7 +20,10 @@ import {
   TerminalSquare,
   Trophy,
 } from "lucide-react";
-import { phaseOneLessons } from "@/data/phase-one";
+import { phaseOneLessons } from "@/data/phase-one-lessons";
+import { phaseOneExercises, type Exercise } from "@/data/phase-one";
+import type { LessonExample } from "@/data/lesson-types";
+import { LessonQuiz } from "./lesson-quiz";
 
 const STORAGE_KEY = "codek-phase-one-progress";
 
@@ -27,6 +33,106 @@ const miniProjects = [
   { title: "سنگ، کاغذ، قیچی", icon: Trophy, color: "#c5b8ff", soft: "#28203f" },
   { title: "تبدیل‌کننده واحد", icon: Layers3, color: "#f3c94f", soft: "#322a13" },
 ];
+
+function LessonExampleCard({ example, index }: { example: LessonExample; index: number }) {
+  const [showOutput, setShowOutput] = useState(false);
+
+  return (
+    <article className="overflow-hidden rounded-2xl border-2 border-[#36445f] bg-[#101827]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#36445f] bg-[#182338] px-4 py-3">
+        <div className="flex items-center gap-2.5">
+          <span className="grid size-7 place-items-center rounded-lg bg-[#241d40] text-[9px] font-black text-[#c5b8ff]">
+            {(index + 1).toLocaleString("fa-IR")}
+          </span>
+          <h4 className="text-[12px] font-black">{example.title}</h4>
+        </div>
+        <span className="rounded-md bg-[#202c41] px-2 py-1 font-mono text-[7px] font-bold text-[#9eabc4]" dir="ltr">
+          {example.language === "bash" ? "TERMINAL" : "PYTHON"}
+        </span>
+      </div>
+
+      <pre className="overflow-x-auto bg-[#090f1c] p-5 text-left font-mono text-[12px] leading-7 text-[#d8deea]" dir="ltr">
+        <code>{example.code}</code>
+      </pre>
+
+      <div className="border-t border-[#26334a] p-4">
+        <button
+          type="button"
+          onClick={() => setShowOutput((value) => !value)}
+          className="inline-flex items-center gap-2 rounded-lg border border-[#5a4b1c] bg-[#2b2513] px-3 py-2 text-[10px] font-black text-[#f3d663] transition-colors hover:bg-[#3a3218]"
+        >
+          {showOutput ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
+          {showOutput ? "پنهان‌کردن خروجی" : "اول حدس بزن؛ بعد خروجی را ببین"}
+        </button>
+
+        {showOutput && (
+          <div className="mt-3 overflow-hidden rounded-xl border border-[#275b45] bg-[#102b22]">
+            <div className="border-b border-[#275b45] px-3 py-1.5 text-[8px] font-black text-[#8ce0ba]">خروجی برنامه</div>
+            <pre className="overflow-x-auto p-4 text-left font-mono text-[11px] leading-6 text-[#a8edcf]" dir="ltr">
+              <code>{example.output}</code>
+            </pre>
+          </div>
+        )}
+
+        <p className="mt-3 text-[11px] font-medium leading-7 text-[#a8b3c7]">
+          <span className="font-black text-[#d8ceff]">چرا این اتفاق می‌افتد؟ </span>
+          {example.explanation}
+        </p>
+      </div>
+    </article>
+  );
+}
+
+function LessonExams({ lessonId, onStart }: { lessonId: string; onStart: (exercise: Exercise) => void }) {
+  const exams = phaseOneExercises.filter((exercise) => exercise.lessonId === lessonId);
+
+  return (
+    <section className="mt-8 overflow-hidden rounded-[20px] border-2 border-[#5b4a91] bg-[#17152b]">
+      <div className="flex flex-col gap-2 border-b-2 border-[#5b4a91] bg-[#241d40] p-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="flex items-center gap-3">
+          <span className="grid size-10 place-items-center rounded-xl border-2 border-[#5b4a91] bg-[#101827] text-[#bdaaff]">
+            <Trophy className="size-5" />
+          </span>
+          <div>
+            <h3 className="text-[16px] font-black">۳ آزمون عملی این درس</h3>
+            <p className="mt-1 text-[9px] font-bold text-[#a79bc9]">هر آزمون کد و آزمون‌های خودکار خودش را دارد</p>
+          </div>
+        </div>
+        <span className="w-fit rounded-lg bg-[#101827] px-2.5 py-1.5 text-[9px] font-black text-[#c5b8ff]">
+          داخل Code Space
+        </span>
+      </div>
+
+      <div className="grid gap-3 p-4 sm:p-5">
+        {exams.map((exam) => (
+          <article key={exam.id} className="flex flex-col gap-4 rounded-2xl border border-[#443a6c] bg-[#101827] p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 items-start gap-3">
+              <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-[#241d40] text-[12px] font-black text-[#c5b8ff]">
+                {exam.examNumber.toLocaleString("fa-IR")}
+              </span>
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h4 className="text-[13px] font-black">{exam.title}</h4>
+                  <span className="rounded-md bg-[#241d40] px-2 py-0.5 text-[7px] font-black text-[#c5b8ff]">{exam.level}</span>
+                </div>
+                <p className="mt-1.5 text-[10px] font-bold text-[#8f9bb0]">{exam.concept}</p>
+                <p className="mt-2 text-[10px] font-medium leading-6 text-[#aab4c7]">{exam.prompt}</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => onStart(exam)}
+              className="btn-press inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl border-2 border-[#0b1120] bg-[#7557f6] px-4 text-[10px] font-black text-white shadow-[3px_3px_0_#02050c]"
+            >
+              <Code2 className="size-3.5" />
+              شروع آزمون
+            </button>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export function PhaseOneCourse() {
   const [selectedId, setSelectedId] = useState(phaseOneLessons[0].id);
@@ -70,9 +176,8 @@ export function PhaseOneCourse() {
     if (nextLesson) setSelectedId(nextLesson.id);
   };
 
-  const openExercise = () => {
-    if (!selected.exerciseId) return;
-    window.dispatchEvent(new CustomEvent("codek:select-exercise", { detail: selected.exerciseId }));
+  const openExercise = (exercise: Exercise) => {
+    window.dispatchEvent(new CustomEvent("codek:select-exercise", { detail: exercise.id }));
     window.setTimeout(() => {
       document.getElementById("code-space")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 0);
@@ -102,7 +207,7 @@ export function PhaseOneCourse() {
                 مبانی <span className="text-[#bdaaff]">پایتون</span>
               </h1>
               <p className="mt-4 max-w-[620px] text-[15px] font-medium leading-8 text-[#a8b3c7] sm:text-[17px]">
-                از اولین print تا ساخت تابع و انتشار کد روی GitHub. این فصل را با درس‌های کوتاه، مثال‌های واقعی و شش مأموریت تعاملی تمام کن.
+                از اولین print تا ساخت تابع و انتشار کد روی GitHub. هر درس را با توضیح قدم‌به‌قدم، مثال و خروجی واقعی یاد بگیر و با سه آزمون عملی خودت را بسنج.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
@@ -148,8 +253,8 @@ export function PhaseOneCourse() {
                   <p className="mt-1 text-[9px] font-bold text-[#8f9bb0]">درس کوتاه</p>
                 </div>
                 <div className="border-x border-[#36445f]">
-                  <p className="text-[18px] font-black">۶</p>
-                  <p className="mt-1 text-[9px] font-bold text-[#8f9bb0]">تمرین عملی</p>
+                  <p className="text-[18px] font-black">۳۰</p>
+                  <p className="mt-1 text-[9px] font-bold text-[#8f9bb0]">آزمون عملی</p>
                 </div>
                 <div>
                   <p className="text-[18px] font-black">۴</p>
@@ -210,7 +315,7 @@ export function PhaseOneCourse() {
                               </span>
                               <span className="mt-1 flex items-center gap-1 text-[8px] font-bold text-[#71809b]">
                                 <Clock3 className="size-3" />
-                                {lesson.duration}
+                                {lesson.duration} · ۳ آزمون
                               </span>
                             </span>
                           </button>
@@ -251,15 +356,67 @@ export function PhaseOneCourse() {
                   ))}
                 </div>
 
-                <div className="mt-6 overflow-hidden rounded-xl border-2 border-[#36445f] bg-[#090f1c]">
-                  <div className="flex h-9 items-center justify-between border-b border-[#26334a] bg-[#101827] px-4" dir="ltr">
-                    <span className="font-mono text-[9px] font-bold text-[#8995ac]">{selected.id === "git" ? "terminal" : "example.py"}</span>
-                    <span className="rounded bg-[#202c41] px-2 py-0.5 font-mono text-[7px] font-bold text-[#9eabc4]">{selected.id === "git" ? "BASH" : "PYTHON"}</span>
-                  </div>
-                  <pre className="overflow-x-auto p-5 text-left font-mono text-[12px] leading-7 text-[#d8deea]" dir="ltr">
-                    <code>{selected.code}</code>
-                  </pre>
+                <div className="mt-8 space-y-4">
+                  {selected.sections.map((section, sectionIndex) => (
+                    <section key={section.title} className="rounded-2xl border border-[#36445f] bg-[#101827] p-5 sm:p-6">
+                      <div className="flex items-center gap-2.5">
+                        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#241d40] text-[10px] font-black text-[#c5b8ff]">
+                          {(sectionIndex + 1).toLocaleString("fa-IR")}
+                        </span>
+                        <h3 className="text-[16px] font-black">{section.title}</h3>
+                      </div>
+                      <div className="mt-3 space-y-3">
+                        {section.body.map((paragraph) => (
+                          <p key={paragraph} className="text-[12px] font-medium leading-8 text-[#aab4c7]">{paragraph}</p>
+                        ))}
+                      </div>
+                      {section.bullets && (
+                        <ul className="mt-4 space-y-2">
+                          {section.bullets.map((bullet) => (
+                            <li key={bullet} className="flex items-start gap-2 text-[11px] font-bold leading-7 text-[#c2c9d6]">
+                              <Check className="mt-1.5 size-3.5 shrink-0 text-[#49c78e]" strokeWidth={3} />
+                              {bullet}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </section>
+                  ))}
                 </div>
+
+                <div className="mt-9">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                    <h3 className="flex items-center gap-2 text-[18px] font-black">
+                      <Code2 className="size-5 text-[#49c78e]" />
+                      مثال‌های گام‌به‌گام
+                    </h3>
+                    <span className="text-[10px] font-bold text-[#8f9bb0]">اول خروجی را حدس بزن، بعد جوابت را بررسی کن</span>
+                  </div>
+                  <div className="mt-4 space-y-4">
+                    {selected.examples.map((example, index) => (
+                      <LessonExampleCard key={example.title} example={example} index={index} />
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-8 rounded-2xl border-2 border-[#6e3b31] bg-[#32201d] p-5 sm:p-6">
+                  <h3 className="flex items-center gap-2 text-[15px] font-black text-[#ffb39f]">
+                    <AlertTriangle className="size-5" />
+                    اشتباه‌هایی که تازه‌کارها زیاد انجام می‌دهند
+                  </h3>
+                  <ul className="mt-4 space-y-2.5">
+                    {selected.mistakes.map((mistake) => (
+                      <li key={mistake} className="flex items-start gap-2 text-[11px] font-medium leading-7 text-[#ffc0b3]">
+                        <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-[#ff8c76]" />
+                        {mistake}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <LessonQuiz key={selected.id} lessonId={selected.id} questions={selected.quiz} />
+
+                <LessonExams lessonId={selected.id} onStart={openExercise} />
 
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <button
@@ -271,16 +428,7 @@ export function PhaseOneCourse() {
                     {selectedIndex === phaseOneLessons.length - 1 ? "تمام کردن فصل" : "تکمیل و درس بعد"}
                     <ArrowLeft className="size-4" />
                   </button>
-                  {selected.exerciseId && (
-                    <button
-                      type="button"
-                      onClick={openExercise}
-                      className="btn-press inline-flex h-12 items-center justify-center gap-2 rounded-xl border-2 border-[#36445f] bg-[#241d40] px-5 text-[12px] font-black text-[#d8ceff] shadow-[3px_3px_0_#02050c]"
-                    >
-                      <Code2 className="size-4" />
-                      تمرین این درس
-                    </button>
-                  )}
+
                 </div>
               </div>
             </article>

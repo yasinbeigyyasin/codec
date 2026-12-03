@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import {
   buildTestCode,
+  checkTerminalCommands,
   phaseOneExercises,
   type Exercise,
 } from "@/data/phase-one";
@@ -50,7 +51,22 @@ const levelStyles: Record<Exercise["level"], string> = {
 
 export function CodeSpace() {
   const [selectedId, setSelectedId] = useState(phaseOneExercises[0].id);
+  const [lessonFilter, setLessonFilter] = useState(phaseOneExercises[0].lessonId);
   const selected = phaseOneExercises.find((exercise) => exercise.id === selectedId) ?? phaseOneExercises[0];
+  const lessonOptions = useMemo(() => {
+    const seen = new Set<string>();
+    return phaseOneExercises.filter((exercise) => {
+      if (seen.has(exercise.lessonId)) return false;
+      seen.add(exercise.lessonId);
+      return true;
+    });
+  }, []);
+  const visibleExercises = useMemo(
+    () => lessonFilter === "all"
+      ? phaseOneExercises
+      : phaseOneExercises.filter((exercise) => exercise.lessonId === lessonFilter),
+    [lessonFilter],
+  );
   const [code, setCode] = useState(selected.starterCode);
   const [output, setOutput] = useState("");
   const [stderr, setStderr] = useState("");
@@ -134,8 +150,12 @@ export function CodeSpace() {
   };
 
   const selectExercise = useCallback((exercise: Exercise) => {
-    if (exercise.id === selectedId) return;
+    if (exercise.id === selectedId) {
+      setLessonFilter(exercise.lessonId);
+      return;
+    }
     stopWorker();
+    setLessonFilter(exercise.lessonId);
     setSelectedId(exercise.id);
     setCode(exercise.starterCode);
     setOutput("");
@@ -143,6 +163,13 @@ export function CodeSpace() {
     setError("");
     setResults(null);
   }, [selectedId, stopWorker]);
+
+  const chooseLesson = (lessonId: string) => {
+    setLessonFilter(lessonId);
+    if (lessonId === "all") return;
+    const firstExercise = phaseOneExercises.find((exercise) => exercise.lessonId === lessonId);
+    if (firstExercise) selectExercise(firstExercise);
+  };
 
   useEffect(() => {
     const handleExerciseRequest = (event: Event) => {
@@ -157,6 +184,24 @@ export function CodeSpace() {
 
   const runCode = () => {
     if (running) return;
+
+    if (selected.mode === "terminal") {
+      const commandResults = checkTerminalCommands(code, selected.commands ?? []);
+      const terminalResults = selected.cases.map((testCase, index) => ({
+        name: testCase.name,
+        passed: commandResults[index]?.passed ?? false,
+        actual: commandResults[index]?.actual ?? "دستوری نوشته نشده",
+        expected: commandResults[index]?.expected ?? "",
+      }));
+      const passed = terminalResults.filter((result) => result.passed).length;
+      setStderr("");
+      setError("");
+      setResults(terminalResults);
+      setOutput(passed === terminalResults.length
+        ? "همه‌ی دستورها با ترتیب درست نوشته شدند."
+        : `${passed.toLocaleString("fa-IR")} از ${terminalResults.length.toLocaleString("fa-IR")} دستور درست است؛ موارد قرمز را اصلاح کن.`);
+      return;
+    }
 
     const worker = createWorker();
     const runId = activeRunRef.current + 1;
@@ -210,8 +255,8 @@ export function CodeSpace() {
               <Terminal className="size-6" />
             </span>
             <div>
-              <p className="text-xs font-bold text-[#98a4b9]">۶ مأموریت عملی</p>
-              <p className="mt-0.5 text-lg font-black">از متغیر تا پروژه</p>
+              <p className="text-xs font-bold text-[#98a4b9]">۳۰ آزمون عملی</p>
+              <p className="mt-0.5 text-lg font-black">۳ آزمون برای هر درس</p>
             </div>
           </div>
         </div>
@@ -220,30 +265,49 @@ export function CodeSpace() {
           <aside className="rounded-[20px] border-2 border-[#36445f] bg-[#141e31] p-3 shadow-[5px_5px_0_#02050c]">
             <div className="flex items-center gap-2 px-2 pb-3 pt-1 text-[11px] font-black text-[#c2c9d6]">
               <BookOpen className="size-4 text-[#bdaaff]" />
-              مأموریت‌های فصل اول
+              آزمون‌های هر درس
             </div>
-            <div className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible">
-              {phaseOneExercises.map((exercise, index) => {
+            <label className="mb-3 block px-1">
+              <span className="mb-1.5 block text-[8px] font-black text-[#71809b]">انتخاب درس</span>
+              <select
+                value={lessonFilter}
+                onChange={(event) => chooseLesson(event.target.value)}
+                className="w-full rounded-xl border-2 border-[#36445f] bg-[#101827] px-3 py-2.5 text-[10px] font-black text-[#c2c9d6] outline-none transition-colors focus:border-[#7557f6]"
+              >
+                <option value="all">همه‌ی درس‌ها · ۳۰ آزمون</option>
+                {lessonOptions.map((exercise, index) => (
+                  <option key={exercise.lessonId} value={exercise.lessonId}>
+                    {(index + 1).toLocaleString("fa-IR")}. {exercise.lessonTitle} · ۳ آزمون
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="flex gap-2 overflow-x-auto pb-1 lg:max-h-[690px] lg:flex-col lg:overflow-y-auto lg:pl-1">
+              {visibleExercises.map((exercise) => {
                 const active = exercise.id === selectedId;
+                const exerciseNumber = phaseOneExercises.findIndex((item) => item.id === exercise.id) + 1;
                 return (
                   <button
                     key={exercise.id}
                     type="button"
                     onClick={() => selectExercise(exercise)}
-                    className={`min-w-[210px] rounded-xl border-2 p-3 text-right transition-all lg:min-w-0 ${
+                    className={`min-w-[230px] rounded-xl border-2 p-3 text-right transition-all lg:min-w-0 ${
                       active
                         ? "border-[#7557f6] bg-[#241d40] shadow-[3px_3px_0_#02050c]"
                         : "border-transparent bg-[#101827] hover:border-[#36445f]"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-pixel text-[8px] text-[#71809b]" dir="ltr">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="font-pixel text-[8px] text-[#71809b]" dir="ltr">{String(exerciseNumber).padStart(2, "0")}</span>
                       <span className={`rounded-md px-2 py-0.5 text-[8px] font-black ${levelStyles[exercise.level]}`}>
                         {exercise.level}
                       </span>
                     </div>
                     <p className="mt-2 text-[12px] font-black">{exercise.title}</p>
                     <p className="mt-1 text-[9px] font-bold text-[#8f9bb0]">{exercise.concept}</p>
+                    <p className="mt-1.5 text-[8px] font-bold text-[#71809b]">
+                      آزمون {exercise.examNumber.toLocaleString("fa-IR")} از ۳ · {exercise.lessonTitle}
+                    </p>
                   </button>
                 );
               })}
@@ -257,6 +321,9 @@ export function CodeSpace() {
                   {selected.level}
                 </span>
                 <span className="text-[10px] font-bold text-[#98a4b9]">{selected.concept}</span>
+                <span className="rounded-md border border-[#36445f] px-2 py-1 text-[8px] font-black text-[#c5b8ff]">
+                  {selected.lessonTitle} · آزمون {selected.examNumber.toLocaleString("fa-IR")} از ۳
+                </span>
               </div>
               <h3 className="mt-3 text-[21px] font-black">{selected.title}</h3>
               <p className="mt-2 text-[12px] font-medium leading-7 text-[#b0b8c9]">{selected.prompt}</p>
@@ -274,12 +341,12 @@ export function CodeSpace() {
                 <span className="size-2.5 rounded-full bg-[#ff8c76]" />
                 <span className="size-2.5 rounded-full bg-[#ffd84d]" />
                 <span className="size-2.5 rounded-full bg-[#49c78e]" />
-                <span className="ml-2 font-mono text-[10px] font-bold text-[#9eabc4]">main.py</span>
+                <span className="ml-2 font-mono text-[10px] font-bold text-[#9eabc4]">{selected.mode === "terminal" ? "terminal" : "main.py"}</span>
               </div>
               <div className="flex items-center gap-3">
                 <span className="flex items-center gap-1.5 font-mono text-[8px] font-bold text-[#8f9bb0]">
-                  <span className={`size-1.5 rounded-full ${runtimeStatus === "ready" ? "bg-[#49c78e]" : runtimeStatus === "loading" ? "animate-pulse bg-[#ffd84d]" : "bg-[#66738b]"}`} />
-                  {runtimeStatus === "ready" ? "PYTHON READY" : runtimeStatus === "loading" ? "LOADING PYTHON" : "PYTHON 3"}
+                  <span className={`size-1.5 rounded-full ${selected.mode === "terminal" ? "bg-[#c5b8ff]" : runtimeStatus === "ready" ? "bg-[#49c78e]" : runtimeStatus === "loading" ? "animate-pulse bg-[#ffd84d]" : "bg-[#66738b]"}`} />
+                  {selected.mode === "terminal" ? "TERMINAL" : runtimeStatus === "ready" ? "PYTHON READY" : runtimeStatus === "loading" ? "LOADING PYTHON" : "PYTHON 3"}
                 </span>
                 <button
                   type="button"
@@ -306,7 +373,7 @@ export function CodeSpace() {
                 value={code}
                 height="340px"
                 theme={oneDark}
-                extensions={extensions}
+                extensions={selected.mode === "terminal" ? [] : extensions}
                 onChange={setCode}
                 basicSetup={{
                   lineNumbers: true,
@@ -325,7 +392,9 @@ export function CodeSpace() {
                 className="btn-press inline-flex h-11 items-center justify-center gap-2 rounded-xl border-2 border-[#0b1120] bg-[#49c78e] px-6 text-[12px] font-black text-[#102a20] shadow-[3px_3px_0_#02050c] disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {running ? <LoaderCircle className="size-4 animate-spin" /> : <Play className="size-4 fill-current" />}
-                {running ? (runtimeStatus === "loading" ? "آماده‌سازی پایتون..." : "در حال اجرا...") : "اجرای کد"}
+                {running
+                  ? (runtimeStatus === "loading" ? "آماده‌سازی پایتون..." : "در حال اجرا...")
+                  : selected.mode === "terminal" ? "بررسی دستورها" : "اجرای کد"}
               </button>
               <span className="text-center text-[9px] font-bold text-[#7f8ba3]" dir="ltr">Ctrl / ⌘ + Enter to run</span>
             </div>
@@ -345,14 +414,14 @@ export function CodeSpace() {
                       {stderr && <p className="mt-2 text-[#ffd84d]">{stderr}</p>}
                     </>
                   ) : (
-                    <p className="text-[#56637b]">خروجی برنامه‌ات اینجا ظاهر می‌شود...</p>
+                    <p className="text-[#56637b]">نتیجه اینجا ظاهر می‌شود...</p>
                   )}
                 </div>
               </div>
 
               <div className="bg-[#101827]">
                 <div className="flex h-10 items-center justify-between border-b border-[#26334a] px-4">
-                  <span className="text-[9px] font-black text-[#9eabc4]">آزمون‌های خودکار</span>
+                  <span className="text-[9px] font-black text-[#9eabc4]">{selected.mode === "terminal" ? "بررسی دستورهای ترمینال" : "آزمون‌های خودکار"}</span>
                   {results && (
                     <span className={`text-[9px] font-black ${allPassed ? "text-[#68dda9]" : "text-[#ffad99]"}`}>
                       {passedCount.toLocaleString("fa-IR")} از {results.length.toLocaleString("fa-IR")} موفق
@@ -396,7 +465,7 @@ export function CodeSpace() {
                   </span>
                   <div>
                     <p className="text-[13px] font-black text-[#a8edcf]">آفرین! همه‌ی آزمون‌ها قبول شد.</p>
-                    <p className="mt-1 text-[10px] font-bold text-[#76b899]">مأموریت «{selected.title}» را با موفقیت تمام کردی.</p>
+                    <p className="mt-1 text-[10px] font-bold text-[#76b899]">آزمون «{selected.title}» را با موفقیت تمام کردی.</p>
                   </div>
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#ffd84d] px-3 py-2 text-[11px] font-black text-[#101626]">
@@ -410,7 +479,7 @@ export function CodeSpace() {
 
         <div className="mt-5 flex items-start gap-2 text-[10px] font-medium leading-6 text-[#7f8ba3]">
           <Check className="mt-1 size-4 shrink-0 text-[#49c78e]" />
-          کدها به‌صورت ایزوله داخل مرورگر خودت اجرا می‌شوند. بار اول ممکن است دانلود محیط پایتون چند ثانیه طول بکشد؛ بعد از آن سریع‌تر است.
+          کدهای پایتون به‌صورت ایزوله داخل مرورگر خودت اجرا می‌شوند. در آزمون‌های ترمینال فقط متن و ترتیب دستورها بررسی می‌شود؛ هیچ دستوری روی سیستم تو اجرا نمی‌شود.
         </div>
       </div>
     </section>

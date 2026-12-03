@@ -7,7 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 export const metadata: Metadata = {
   title: "فصل اول: مبانی پایتون | کدک",
   description:
-    "فصل اول کدک را با درس‌های کوتاه پایتون، مثال‌های عملی، شش تمرین با آزمون خودکار و Code Space داخل مرورگر یاد بگیر.",
+    "فصل اول کدک را با درس‌های قدم‌به‌قدم پایتون، مثال‌های متعدد با خروجی، ۳۰ آزمون عملی و Code Space داخل مرورگر یاد بگیر.",
 };
 
 export default function PhaseOnePage() {
