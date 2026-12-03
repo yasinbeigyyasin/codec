@@ -52,7 +52,7 @@ npm run build
 
 1. در GitHub وارد **Settings → Pages** مخزن شوید.
 2. در بخش **Build and deployment**، گزینه‌ی **Source** را روی **GitHub Actions** بگذارید.
-3. تغییرات را روی شاخه‌ی `main` یا شاخه‌ی فعلی پوش کنید. workflow موجود در `.github/workflows/deploy-pages.yml` به‌صورت خودکار سایت را build و منتشر می‌کند.
+3. تغییرات را روی شاخه‌ی `main` پوش کنید. workflow موجود در `.github/workflows/deploy-pages.yml` به‌صورت خودکار سایت را build و منتشر می‌کند؛ اجرای دستی از تب Actions هم ممکن است.
 4. از تب **Actions** می‌توانید وضعیت انتشار را ببینید.
 
 خروجی استاتیک در پوشه‌ی `out` ساخته می‌شود. چون پروژه در Project Pages و زیرمسیر `/codec` منتشر می‌شود، `basePath` در build production به‌صورت خودکار تنظیم شده است. اگر نام مخزن تغییر کرد، مقدار `repositoryName` در `next.config.ts` را هم تغییر دهید.
