@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowLeft, CalendarCheck2, Check, Languages, MessageCircle, Sparkles, Sprout } from "lucide-react";
 
 export function AboutAndCta() {
@@ -106,14 +107,14 @@ export function AboutAndCta() {
                 لازم نیست از قبل چیزی بلد باشی. فقط کنجکاو باش و قدم اول را بردار؛ بقیه‌ی مسیر را با هم می‌رویم.
               </p>
               <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-                <a
-                  href="#experience"
+                <Link
+                  href="/learn/phase-1#code-space"
                   className="btn-press inline-flex h-[54px] items-center justify-center gap-2 rounded-[15px] border-2 border-[#36445f] bg-[#ffd84d] px-7 text-[14px] font-black text-[#18223b] shadow-[5px_5px_0_#02050c]"
                 >
                   <Sparkles className="size-5" />
                   اولین کدم را می‌نویسم
                   <ArrowLeft className="size-5" />
-                </a>
+                </Link>
                 <a
                   href="#roadmap"
                   className="btn-press inline-flex h-[54px] items-center justify-center rounded-[15px] border-2 border-[#36445f] bg-[#141e31] px-7 text-[14px] font-black text-[#f3f5f9] shadow-[5px_5px_0_#02050c]"

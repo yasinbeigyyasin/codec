@@ -1,11 +1,12 @@
+import Link from "next/link";
 import { GitBranch, Heart, MapPin } from "lucide-react";
 import { Logo } from "./site-header";
 
 const footerLinks = [
-  { label: "نقشه راه", href: "#roadmap" },
-  { label: "تجربه یادگیری", href: "#experience" },
-  { label: "پروژه‌ها", href: "#projects" },
-  { label: "زبان و استمرار", href: "#about" },
+  { label: "نقشه راه", href: "/#roadmap" },
+  { label: "تجربه یادگیری", href: "/#experience" },
+  { label: "پروژه‌ها", href: "/#projects" },
+  { label: "زبان و استمرار", href: "/#about" },
 ];
 
 export function SiteFooter() {
@@ -24,9 +25,9 @@ export function SiteFooter() {
 
           <nav className="flex flex-wrap gap-x-6 gap-y-3" aria-label="لینک‌های پابرگ">
             {footerLinks.map((link) => (
-              <a key={link.href} href={link.href} className="text-[12px] font-bold text-[#d8deea] transition-colors hover:text-[#ffd84d]">
+              <Link key={link.href} href={link.href} className="text-[12px] font-bold text-[#d8deea] transition-colors hover:text-[#ffd84d]">
                 {link.label}
-              </a>
+              </Link>
             ))}
             <a
               href="https://github.com/yasinbeigyyasin/codec"
