@@ -23,7 +23,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fa" dir="rtl" className="h-full scroll-smooth">
-      <body className="min-h-full flex flex-col bg-[#f8f6ef] text-[#18223b]">
+      <body className="min-h-full flex flex-col bg-[#0b1120] text-[#f3f5f9]">
         {children}
       </body>
     </html>

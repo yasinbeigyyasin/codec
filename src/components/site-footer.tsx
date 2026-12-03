@@ -10,7 +10,7 @@ const footerLinks = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t-2 border-[#18223b] bg-[#202c49] text-white">
+    <footer className="border-t-2 border-[#36445f] bg-[#101827] text-white">
       <div className="container-site py-10">
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div>
