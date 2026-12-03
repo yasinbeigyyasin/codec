@@ -6,7 +6,7 @@ function HeroIllustration() {
   return (
     <div className="relative mx-auto w-full max-w-[520px] pb-7 pt-4 lg:mx-0">
       <div className="absolute -inset-3 rotate-3 rounded-[30px] border-2 border-dashed border-[#7557f6]/45" aria-hidden="true" />
-      <div className="absolute -left-4 -top-1 z-20 float-slow rounded-xl border-2 border-[#18223b] bg-[#ffd84d] px-3 py-2 shadow-[3px_3px_0_#18223b] sm:-left-7">
+      <div className="absolute -left-4 -top-1 z-20 float-slow rounded-xl border-2 border-[#36445f] bg-[#ffd84d] px-3 py-2 text-[#101626] shadow-[3px_3px_0_#02050c] sm:-left-7">
         <div className="flex items-center gap-2">
           <Trophy className="size-5 fill-[#fff3b0]" strokeWidth={2.2} />
           <div>
@@ -16,8 +16,8 @@ function HeroIllustration() {
         </div>
       </div>
 
-      <div className="relative overflow-hidden rounded-[24px] border-2 border-[#18223b] bg-[#a996ff] shadow-[8px_8px_0_#18223b]">
-        <div className="flex h-11 items-center justify-between border-b-2 border-[#18223b] bg-[#202c49] px-4 text-white" dir="ltr">
+      <div className="relative overflow-hidden rounded-[24px] border-2 border-[#36445f] bg-[#a996ff] shadow-[8px_8px_0_#02050c]">
+        <div className="flex h-11 items-center justify-between border-b-2 border-[#36445f] bg-[#101827] px-4 text-white" dir="ltr">
           <div className="flex gap-1.5">
             <span className="size-2.5 rounded-full bg-[#ff8c76]" />
             <span className="size-2.5 rounded-full bg-[#ffd84d]" />
@@ -111,7 +111,7 @@ function HeroIllustration() {
         </div>
       </div>
 
-      <div className="absolute -bottom-0 right-4 z-20 w-[245px] -rotate-2 rounded-xl border-2 border-[#18223b] bg-[#202c49] p-3.5 text-white shadow-[4px_4px_0_#18223b] sm:right-8" dir="ltr">
+      <div className="absolute -bottom-0 right-4 z-20 w-[245px] -rotate-2 rounded-xl border-2 border-[#36445f] bg-[#101827] p-3.5 text-white shadow-[4px_4px_0_#02050c] sm:right-8" dir="ltr">
         <div className="mb-2 flex items-center justify-between">
           <span className="font-pixel text-[7px] text-[#8cddf5]">TRY IT!</span>
           <span className="flex items-center gap-1 rounded-md bg-[#49c78e] px-2 py-1 text-[9px] font-black text-[#18223b]">
@@ -123,18 +123,18 @@ function HeroIllustration() {
           <span>(</span>
           <span className="text-[#ffd84d]">&quot;Hello, future!&quot;</span>
           <span>)</span>
-          <span className="blink ml-1 inline-block h-3.5 w-1.5 translate-y-0.5 bg-white" />
+          <span className="blink ml-1 inline-block h-3.5 w-1.5 translate-y-0.5 bg-[#8cddf5]" />
         </code>
       </div>
 
-      <div className="absolute -bottom-1 left-0 z-20 float-delayed rounded-xl border-2 border-[#18223b] bg-white px-3 py-2 shadow-[3px_3px_0_#18223b] sm:-left-4">
+      <div className="absolute -bottom-1 left-0 z-20 float-delayed rounded-xl border-2 border-[#36445f] bg-[#141e31] px-3 py-2 shadow-[3px_3px_0_#02050c] sm:-left-4">
         <div className="flex items-center gap-2">
-          <span className="grid size-8 place-items-center rounded-lg bg-[#fff0e9]">
+          <span className="grid size-8 place-items-center rounded-lg bg-[#3a2421]">
             <Flame className="size-5 fill-[#ff8c76] text-[#e86248]" />
           </span>
           <div>
             <p className="text-sm font-black leading-none">۷ روز</p>
-            <p className="mt-1 text-[9px] font-bold text-[#737b8c]">یادگیری پیاپی</p>
+            <p className="mt-1 text-[9px] font-bold text-[#98a4b9]">یادگیری پیاپی</p>
           </div>
         </div>
       </div>
@@ -144,20 +144,20 @@ function HeroIllustration() {
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b-2 border-[#18223b]">
+    <section className="relative overflow-hidden border-b-2 border-[#36445f]">
       <div className="grid-paper absolute inset-0 opacity-60" aria-hidden="true" />
-      <div className="absolute -right-24 top-20 size-64 rounded-full bg-[#ffd84d]/25 blur-3xl" aria-hidden="true" />
+      <div className="absolute -right-24 top-20 size-64 rounded-full bg-[#ffd84d]/10 blur-3xl" aria-hidden="true" />
       <div className="absolute -left-24 bottom-10 size-72 rounded-full bg-[#7557f6]/10 blur-3xl" aria-hidden="true" />
 
       <div className="container-site relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.04fr_.96fr] lg:gap-14 lg:py-24">
         <div className="relative z-10 text-center lg:text-right">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border-2 border-[#18223b] bg-white px-3.5 py-2 text-[11px] font-black shadow-[3px_3px_0_#18223b] sm:text-xs">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border-2 border-[#36445f] bg-[#141e31] px-3.5 py-2 text-[11px] font-black shadow-[3px_3px_0_#02050c] sm:text-xs">
             <Sparkles className="size-4 fill-[#ffd84d] text-[#d59d00]" />
             یادگیری کدنویسی، این‌بار شبیه یک بازیه!
-            <span className="rounded-md bg-[#eee9ff] px-2 py-0.5 text-[10px] text-[#6345df]" dir="ltr">BETA</span>
+            <span className="rounded-md bg-[#282044] px-2 py-0.5 text-[10px] text-[#c5b8ff]" dir="ltr">BETA</span>
           </div>
 
-          <h1 className="text-[40px] font-black leading-[1.28] tracking-normal text-[#18223b] sm:text-[56px] lg:text-[62px]">
+          <h1 className="text-[40px] font-black leading-[1.28] tracking-normal text-[#f3f5f9] sm:text-[56px] lg:text-[62px]">
             از اولین خط کد
             <br />
             تا <span className="relative inline-block">
@@ -166,7 +166,7 @@ export function Hero() {
             </span>
           </h1>
 
-          <p className="mx-auto mt-5 max-w-[590px] text-[16px] font-medium leading-8 text-[#596277] sm:text-[18px] sm:leading-9 lg:mx-0">
+          <p className="mx-auto mt-5 max-w-[590px] text-[16px] font-medium leading-8 text-[#a8b3c7] sm:text-[18px] sm:leading-9 lg:mx-0">
             یه مسیر مرحله‌به‌مرحله و کاملاً عملی؛ از پایتون و SQL تا هوش مصنوعی.
             با پروژه‌های واقعی مهارت بساز و برای آوسبیلدونگ IT آماده شو.
           </p>
@@ -174,7 +174,7 @@ export function Hero() {
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
             <a
               href="#start"
-              className="btn-press inline-flex h-[54px] items-center justify-center gap-2 rounded-[15px] border-2 border-[#18223b] bg-[#7557f6] px-6 text-[15px] font-black text-white shadow-[5px_5px_0_#18223b] hover:bg-[#6849eb]"
+              className="btn-press inline-flex h-[54px] items-center justify-center gap-2 rounded-[15px] border-2 border-[#36445f] bg-[#7557f6] px-6 text-[15px] font-black text-white shadow-[5px_5px_0_#02050c] hover:bg-[#6849eb]"
             >
               <Sparkles className="size-5" />
               شروع ماجراجویی
@@ -182,9 +182,9 @@ export function Hero() {
             </a>
             <a
               href="#roadmap"
-              className="btn-press inline-flex h-[54px] items-center justify-center gap-2 rounded-[15px] border-2 border-[#18223b] bg-white px-6 text-[15px] font-black shadow-[5px_5px_0_#18223b]"
+              className="btn-press inline-flex h-[54px] items-center justify-center gap-2 rounded-[15px] border-2 border-[#36445f] bg-[#141e31] px-6 text-[15px] font-black shadow-[5px_5px_0_#02050c]"
             >
-              <span className="grid size-7 place-items-center rounded-full bg-[#e9e3ff]">
+              <span className="grid size-7 place-items-center rounded-full bg-[#282044]">
                 <Play className="size-3.5 fill-[#7557f6] text-[#7557f6]" />
               </span>
               دیدن نقشه راه
@@ -193,8 +193,8 @@ export function Hero() {
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:justify-start">
             {highlights.map((item) => (
-              <span key={item} className="flex items-center gap-1.5 text-[12px] font-bold text-[#505a6e]">
-                <span className="grid size-[18px] place-items-center rounded-full border border-[#18223b] bg-[#49c78e]">
+              <span key={item} className="flex items-center gap-1.5 text-[12px] font-bold text-[#aab4c7]">
+                <span className="grid size-[18px] place-items-center rounded-full border border-[#36445f] bg-[#49c78e] text-[#0b1120]">
                   <Check className="size-3" strokeWidth={3.5} />
                 </span>
                 {item}
@@ -206,7 +206,7 @@ export function Hero() {
         <HeroIllustration />
       </div>
 
-      <div className="relative border-t-2 border-[#18223b] bg-[#202c49] py-3.5 text-white" dir="ltr">
+      <div className="relative border-t-2 border-[#36445f] bg-[#101827] py-3.5 text-white" dir="ltr">
         <div className="flex overflow-hidden">
           <div className="marquee-track flex w-max items-center">
             {[0, 1].map((group) => (

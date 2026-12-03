@@ -25,7 +25,7 @@ export function LessonPreview() {
   const [ran, setRan] = useState(false);
 
   return (
-    <section id="experience" className="relative scroll-mt-20 overflow-hidden border-y-2 border-[#18223b] bg-[#202c49] py-20 sm:py-24">
+    <section id="experience" className="relative scroll-mt-20 overflow-hidden border-y-2 border-[#36445f] bg-[#101827] py-20 sm:py-24">
       <div className="dot-pattern absolute inset-0 opacity-[0.08]" aria-hidden="true" />
       <div className="absolute -right-28 top-20 size-80 rounded-full bg-[#7557f6]/25 blur-3xl" aria-hidden="true" />
       <div className="absolute -left-28 bottom-10 size-80 rounded-full bg-[#49c78e]/10 blur-3xl" aria-hidden="true" />
@@ -44,27 +44,27 @@ export function LessonPreview() {
           </p>
         </div>
 
-        <div className="mt-11 overflow-hidden rounded-[24px] border-2 border-[#18223b] bg-[#f8f6ef] shadow-[8px_8px_0_#0e1629]">
-          <div className="flex h-[54px] items-center justify-between border-b-2 border-[#18223b] bg-white px-4 sm:px-5" dir="ltr">
+        <div className="mt-11 overflow-hidden rounded-[24px] border-2 border-[#36445f] bg-[#0b1120] shadow-[8px_8px_0_#02050c]">
+          <div className="flex h-[54px] items-center justify-between border-b-2 border-[#36445f] bg-[#141e31] px-4 sm:px-5" dir="ltr">
             <div className="flex items-center gap-3">
               <div className="flex gap-1.5">
-                <span className="size-2.5 rounded-full border border-[#18223b] bg-[#ff8c76]" />
-                <span className="size-2.5 rounded-full border border-[#18223b] bg-[#ffd84d]" />
-                <span className="size-2.5 rounded-full border border-[#18223b] bg-[#49c78e]" />
+                <span className="size-2.5 rounded-full border border-[#36445f] bg-[#ff8c76]" />
+                <span className="size-2.5 rounded-full border border-[#36445f] bg-[#ffd84d]" />
+                <span className="size-2.5 rounded-full border border-[#36445f] bg-[#49c78e]" />
               </div>
-              <span className="hidden h-5 w-px bg-[#d9dce3] sm:block" />
+              <span className="hidden h-5 w-px bg-[#36445f] sm:block" />
               <span className="hidden font-mono text-[10px] font-bold text-[#7b8291] sm:block">codec / python / lesson-01</span>
             </div>
-            <div className="flex items-center gap-2 rounded-full border border-[#e0c83e] bg-[#fff8d9] px-3 py-1 text-[10px] font-black text-[#755b00]" dir="rtl">
+            <div className="flex items-center gap-2 rounded-full border border-[#6b591d] bg-[#2f2813] px-3 py-1 text-[10px] font-black text-[#f3d663]" dir="rtl">
               <Sparkles className="size-3.5" />
               ۵۰ XP در انتظار توست
             </div>
           </div>
 
           <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
-            <div className="border-b-2 border-[#18223b] bg-white p-6 sm:p-8 lg:border-b-0 lg:border-l-2">
+            <div className="border-b-2 border-[#36445f] bg-[#141e31] p-6 sm:p-8 lg:border-b-0 lg:border-l-2">
               <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#eee9ff] px-2.5 py-1.5 text-[10px] font-black text-[#6547dc]">
+                <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#241d40] px-2.5 py-1.5 text-[10px] font-black text-[#bdaaff]">
                   <Code2 className="size-3.5" />
                   پایتون · مرحله ۰۱
                 </span>                <span className="flex items-center gap-1 text-[10px] font-bold text-[#8b91a0]">
@@ -74,7 +74,7 @@ export function LessonPreview() {
               </div>
 
               <h3 className="mt-5 text-[23px] font-black leading-[1.5]">مأموریت: سلامِ اول را بفرست!</h3>
-              <p className="mt-2 text-[13px] font-medium leading-7 text-[#687083]">
+              <p className="mt-2 text-[13px] font-medium leading-7 text-[#a8b3c7]">
                 ربات کدک منتظره باهاش احوال‌پرسی کنی. کد مقابل را اجرا کن تا پیام خوش‌آمدگویی را ببینی.
               </p>
 
@@ -86,13 +86,13 @@ export function LessonPreview() {
                       key={lesson.title}
                       className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-[11px] font-bold transition-colors ${
                         completed
-                          ? "border-[#bce7d3] bg-[#effaf5] text-[#287657]"
-                          : "border-[#e2e3e6] bg-[#fafaf9] text-[#747b89]"
+                          ? "border-[#275b45] bg-[#102b22] text-[#8ce0ba]"
+                          : "border-[#36445f] bg-[#101827] text-[#98a4b9]"
                       }`}
                     >
                       <span
                         className={`grid size-5 shrink-0 place-items-center rounded-full border ${
-                          completed ? "border-[#49c78e] bg-[#49c78e] text-white" : "border-[#c7cbd3] bg-white"
+                          completed ? "border-[#49c78e] bg-[#49c78e] text-[#0b1120]" : "border-[#4a5872] bg-[#141e31]"
                         }`}
                       >
                         {completed && <Check className="size-3" strokeWidth={3.5} />}
@@ -103,16 +103,16 @@ export function LessonPreview() {
                 })}
               </div>
 
-              <div className="mt-5 flex gap-2.5 rounded-xl border border-[#ead99a] bg-[#fff9df] p-3.5">
-                <Lightbulb className="size-5 shrink-0 fill-[#ffd84d] text-[#9b7700]" />
-                <p className="text-[11px] font-bold leading-6 text-[#766426]">
+              <div className="mt-5 flex gap-2.5 rounded-xl border border-[#5a4b1c] bg-[#2b2513] p-3.5">
+                <Lightbulb className="size-5 shrink-0 fill-[#ffd84d] text-[#ffd84d]" />
+                <p className="text-[11px] font-bold leading-6 text-[#e5cf82]">
                   <span className="font-black">نکته:</span> تابع <code className="font-mono font-black" dir="ltr">print()</code> هر چیزی را داخل پرانتز بنویسی، روی صفحه نشان می‌دهد.
                 </p>
               </div>
             </div>
 
-            <div className="flex min-w-0 flex-col bg-[#18223b]" dir="ltr">
-              <div className="flex h-11 items-center justify-between border-b border-[#35405a] bg-[#202c49] px-4">
+            <div className="flex min-w-0 flex-col bg-[#090f1c]" dir="ltr">
+              <div className="flex h-11 items-center justify-between border-b border-[#35405a] bg-[#101827] px-4">
                 <div className="flex items-center gap-2">
                   <Terminal className="size-4 text-[#8cddf5]" />
                   <span className="font-mono text-[11px] font-bold text-[#d9deea]">main.py</span>
@@ -152,7 +152,7 @@ export function LessonPreview() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3 border-t border-[#35405a] bg-[#202c49] px-4 py-4 sm:px-6" dir="rtl">
+              <div className="flex items-center justify-between gap-3 border-t border-[#35405a] bg-[#101827] px-4 py-4 sm:px-6" dir="rtl">
                 <button
                   type="button"
                   onClick={() => setRan(true)}
@@ -175,7 +175,7 @@ export function LessonPreview() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-[18px] border-2 border-[#3a4661] bg-[#273550] px-5 py-4 text-white sm:flex-row sm:px-6">
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-[18px] border-2 border-[#36445f] bg-[#141e31] px-5 py-4 text-white sm:flex-row sm:px-6">
           <div className="flex items-center gap-3">
             <span className="grid size-10 place-items-center rounded-xl bg-[#7557f6]">
               <Sparkles className="size-5" />

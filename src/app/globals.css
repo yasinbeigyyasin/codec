@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #18223b;
-  --paper: #f8f6ef;
+  --ink: #f3f5f9;
+  --paper: #0b1120;
+  --surface: #141e31;
+  --line: #36445f;
+  --shadow: #02050c;
   --yellow: #ffd84d;
   --purple: #7557f6;
   --green: #49c78e;
@@ -27,6 +30,7 @@
 
 html {
   background: var(--paper);
+  color-scheme: dark;
 }
 
 body {
@@ -43,7 +47,7 @@ button {
 }
 
 ::selection {
-  color: var(--ink);
+  color: #0b1120;
   background: var(--yellow);
 }
 
@@ -61,22 +65,22 @@ button {
 }
 
 .hard-shadow {
-  box-shadow: 5px 5px 0 var(--ink);
+  box-shadow: 5px 5px 0 var(--shadow);
 }
 
 .hard-shadow-sm {
-  box-shadow: 3px 3px 0 var(--ink);
+  box-shadow: 3px 3px 0 var(--shadow);
 }
 
 .grid-paper {
   background-image:
-    linear-gradient(rgba(24, 34, 59, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(24, 34, 59, 0.055) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
 .dot-pattern {
-  background-image: radial-gradient(rgba(24, 34, 59, 0.18) 1.2px, transparent 1.2px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1.2px, transparent 1.2px);
   background-size: 15px 15px;
 }
 
@@ -98,12 +102,12 @@ button {
 
 .btn-press:hover {
   transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--ink);
+  box-shadow: 2px 2px 0 var(--shadow);
 }
 
 .btn-press:active {
   transform: translate(4px, 4px);
-  box-shadow: 0 0 0 var(--ink);
+  box-shadow: 0 0 0 var(--shadow);
 }
 
 .float-slow {
