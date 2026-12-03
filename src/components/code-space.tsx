@@ -100,7 +100,7 @@ export function CodeSpace() {
     if (workerRef.current) return workerRef.current;
 
     const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-    const worker = new Worker(`${basePath}/pyodide-worker.js`);
+    const worker = new Worker(`${basePath}/pyodide-worker.js`, { type: "module" });
 
     worker.onmessage = (event: MessageEvent) => {
       const data = event.data;
@@ -355,7 +355,7 @@ export function CodeSpace() {
                   <span className="text-[9px] font-black text-[#9eabc4]">آزمون‌های خودکار</span>
                   {results && (
                     <span className={`text-[9px] font-black ${allPassed ? "text-[#68dda9]" : "text-[#ffad99]"}`}>
-                      {passedCount} از {results.length} موفق
+                      {passedCount.toLocaleString("fa-IR")} از {results.length.toLocaleString("fa-IR")} موفق
                     </span>
                   )}
                 </div>
